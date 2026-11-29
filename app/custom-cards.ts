@@ -64,4 +64,19 @@ export const customCards: CustomIjindenCard[] = [
       '戦場に他の黄のイジンがいる間「即応」を得る。\n（戦場に置かれたターンでもアタッカーになれる）\n\n遺業能力：（戦場から墓地に置かれたときに発動できる）\n1ドローする。',
     imageUrl: 'cards/martha-jane-canary-christmas-sr.png',
   },
+  {
+    id: 'FA-SR-01-005',
+    number: '005',
+    name: 'マーサ・ジェーン・カナリー（正月）',
+    release: 'ファンアートコレクション',
+    cardType: 'イジン',
+    rarity: 'SR',
+    color: '緑',
+    level: 1,
+    power: 1000,
+    trait: '',
+    description:
+      '戦場に他の緑のイジンがいる間「即応」を得る。\n（戦場に置かれたターンでもアタッカーになれる）\n\n遺業能力：（戦場から墓地に置かれたときに発動できる）\n1ドローする。',
+    imageUrl: 'cards/martha-jane-canary-new-year-sr.png',
+  },
 ];
