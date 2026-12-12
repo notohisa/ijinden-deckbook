@@ -55,3 +55,58 @@ test('recipe card detail shows the previous card from the left half of the image
   await expect(position).toHaveText('1 / 10');
   await expect(title).toHaveText(firstTitle ?? '');
 });
+
+test('card tab detail moves through the listed cards in their on-screen order', async ({
+  context,
+  page,
+}) => {
+  await seed(context);
+  await page.goto('./');
+  const catalog = page.getByRole('tabpanel', {
+    name: 'カードを探す',
+    exact: true,
+  });
+  const dialog = page.getByRole('dialog');
+  const position = dialog.getByText(/^\d+ \/ \d+$/);
+  const title = dialog.getByRole('heading');
+  const image = dialog.getByRole('img', { name: /のカード画像$/ });
+
+  await catalog
+    .getByRole('button', {
+      name: '織田信長（01-001）の詳細を開く',
+      exact: true,
+    })
+    .click();
+  await expect(title).toHaveText('織田信長');
+  await expect(position).toHaveText(/^1 \/ \d+$/);
+  await tapImage(page, image, 0.75);
+  await expect(title).toHaveText('クレオパトラ');
+  await expect(position).toHaveText(/^2 \/ \d+$/);
+  await page.keyboard.press('ArrowLeft');
+  await expect(title).toHaveText('織田信長');
+  await dialog.getByRole('button', { name: 'Close', exact: true }).click();
+
+  // After searching, the detail only moves through the matching cards.
+  await page
+    .getByRole('textbox', { name: 'カードを検索', exact: true })
+    .fill('航海');
+  await expect(
+    catalog.getByRole('button', {
+      name: '織田信長（01-001）の詳細を開く',
+      exact: true,
+    }),
+  ).toHaveCount(0);
+  const matchCount = Number(
+    (await catalog.getByText(/^\d+件$/).textContent())?.replace('件', ''),
+  );
+  expect(matchCount).toBeGreaterThan(2);
+  const detailButtons = catalog.getByRole('button', { name: /の詳細を開く$/ });
+  await expect(detailButtons).toHaveCount(matchCount);
+  await detailButtons.nth(1).click();
+  await expect(position).toHaveText('2 / ' + matchCount);
+  await tapImage(page, image, 0.75);
+  await expect(position).toHaveText('3 / ' + matchCount);
+  await tapImage(page, image, 0.25);
+  await tapImage(page, image, 0.25);
+  await expect(position).toHaveText('1 / ' + matchCount);
+});
