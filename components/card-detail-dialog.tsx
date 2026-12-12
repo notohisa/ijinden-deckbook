@@ -183,15 +183,21 @@ export function CardDetailDialog({
                 />
                 {canNavigate && navigationCardIds && (
                   <>
+                    {/* Each button covers half of the image: tapping the left
+                        half shows the previous card and the right half the
+                        next one. A disabled half lets pointer events through
+                        so a swipe can still start there. */}
                     <button
                       type="button"
                       data-card-navigation-button
                       onClick={() => navigate(-1)}
                       disabled={navigationIndex === 0}
                       aria-label="前のカード画像"
-                      className="absolute inset-y-0 left-0 grid w-10 place-items-center rounded-l-lg bg-gradient-to-r from-black/50 to-transparent text-white opacity-75 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white disabled:cursor-default disabled:opacity-30"
+                      className="group absolute inset-y-0 left-0 flex w-1/2 cursor-pointer items-stretch justify-start rounded-l-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white disabled:pointer-events-none"
                     >
-                      <ChevronLeft aria-hidden="true" />
+                      <span className="grid w-10 place-items-center rounded-l-lg bg-gradient-to-r from-black/50 to-transparent text-white opacity-75 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 group-disabled:opacity-30">
+                        <ChevronLeft aria-hidden="true" />
+                      </span>
                     </button>
                     <button
                       type="button"
@@ -201,12 +207,14 @@ export function CardDetailDialog({
                         navigationIndex === navigationCardIds.length - 1
                       }
                       aria-label="次のカード画像"
-                      className="absolute inset-y-0 right-0 grid w-10 place-items-center rounded-r-lg bg-gradient-to-l from-black/50 to-transparent text-white opacity-75 transition-opacity hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white disabled:cursor-default disabled:opacity-30"
+                      className="group absolute inset-y-0 right-0 flex w-1/2 cursor-pointer items-stretch justify-end rounded-r-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white disabled:pointer-events-none"
                     >
-                      <ChevronRight aria-hidden="true" />
+                      <span className="grid w-10 place-items-center rounded-r-lg bg-gradient-to-l from-black/50 to-transparent text-white opacity-75 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 group-disabled:opacity-30">
+                        <ChevronRight aria-hidden="true" />
+                      </span>
                     </button>
                     <span
-                      className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-black/60 px-2 py-0.5 text-[11px] text-white"
+                      className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-black/60 px-2 py-0.5 text-[11px] text-white"
                       aria-live="polite"
                       aria-atomic="true"
                     >
