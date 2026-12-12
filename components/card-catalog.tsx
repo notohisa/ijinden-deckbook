@@ -3,7 +3,9 @@
 import {
   type ReactNode,
   memo,
+  useCallback,
   useDeferredValue,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -78,7 +80,7 @@ type Props = {
   cards: readonly AppCard[];
   activeDeck: Deck;
   onAdjustCard: (cardId: string, pile: Pile, difference: number) => void;
-  onSelectCard: (cardId: string) => void;
+  onSelectCard: (cardId: string, orderedCardIds: readonly string[]) => void;
 };
 
 export const CardCatalog = memo(function CardCatalog({
@@ -239,6 +241,16 @@ export const CardCatalog = memo(function CardCatalog({
     sortBy,
     sortDirection,
   ]);
+  // Rows keep a stable select handler so filtering does not re-render every
+  // row; the handler reads the latest on-screen order from this ref.
+  const matchingCardIdsRef = useRef<readonly string[]>([]);
+  useEffect(() => {
+    matchingCardIdsRef.current = matchingCards.map((card) => card.id);
+  }, [matchingCards]);
+  const selectCard = useCallback(
+    (cardId: string) => onSelectCard(cardId, matchingCardIdsRef.current),
+    [onSelectCard],
+  );
   const activeFilterCount =
     selectedTypes.length +
     selectedColors.length +
@@ -546,7 +558,7 @@ export const CardCatalog = memo(function CardCatalog({
                 mainCount={activeDeck.main[card.id] ?? 0}
                 sideCount={activeDeck.side[card.id] ?? 0}
                 onAdjustCard={onAdjustCard}
-                onSelectCard={onSelectCard}
+                onSelectCard={selectCard}
               />
             ))}
             {matchingCards.length === 0 && (

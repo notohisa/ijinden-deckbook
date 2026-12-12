@@ -151,15 +151,15 @@ function DeckBookPage({
     }, 4500);
   }, []);
 
-  function openDeckCard(cardId: string, orderedCardIds: readonly string[]) {
-    setSelectedDeckCardIds(orderedCardIds);
-    setSelectedCardId(cardId);
-  }
-
-  const openCatalogCard = useCallback((cardId: string) => {
-    setSelectedDeckCardIds(null);
-    setSelectedCardId(cardId);
-  }, []);
+  // The card and recipe tabs both pass the cards in their on-screen order so
+  // the detail dialog can move to the previous or next card.
+  const openCardDetail = useCallback(
+    (cardId: string, orderedCardIds: readonly string[]) => {
+      setSelectedDeckCardIds(orderedCardIds);
+      setSelectedCardId(cardId);
+    },
+    [],
+  );
 
   const openRecipeTab = useCallback(() => setActiveTab('recipe'), []);
 
@@ -511,7 +511,7 @@ function DeckBookPage({
                 cards={cards}
                 activeDeck={activeDeck}
                 onAdjustCard={adjustCard}
-                onSelectCard={openCatalogCard}
+                onSelectCard={openCardDetail}
               />
             </div>
             {activeTab === 'recipe' && (
@@ -533,7 +533,7 @@ function DeckBookPage({
                   }
                   onAdjustCard={adjustCard}
                   onMoveCard={moveCard}
-                  onSelectCard={openDeckCard}
+                  onSelectCard={openCardDetail}
                   onOpenCards={() => setActiveTab('cards')}
                   onOpenSimulator={() => setActiveTab('simulator')}
                 />
